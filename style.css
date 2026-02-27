@@ -1,0 +1,356 @@
+:root {
+    --primary: #000000;
+    --secondary: #ffffff;
+    --accent: #FF4713;
+    --text-light: #90ADFF;
+}
+
+@font-face {
+    font-family: "Roboto";
+    src: url("https://db.onlinewebfonts.com/t/0033a2fbc0329740fb86c1cfd134cb94.eot");
+    src: url("https://db.onlinewebfonts.com/t/0033a2fbc0329740fb86c1cfd134cb94.eot?#iefix")format("embedded-opentype"),
+        url("https://db.onlinewebfonts.com/t/0033a2fbc0329740fb86c1cfd134cb94.woff2")format("woff2"),
+        url("https://db.onlinewebfonts.com/t/0033a2fbc0329740fb86c1cfd134cb94.woff")format("woff"),
+        url("https://db.onlinewebfonts.com/t/0033a2fbc0329740fb86c1cfd134cb94.ttf")format("truetype"),
+        url("https://db.onlinewebfonts.com/t/0033a2fbc0329740fb86c1cfd134cb94.svg#Roboto")format("svg");
+}
+
+@font-face {
+    font-family: "Roc Grotesk";
+    src: url("https://db.onlinewebfonts.com/t/04734a8434804174e878d228103b5313.eot");
+    src: url("https://db.onlinewebfonts.com/t/04734a8434804174e878d228103b5313.eot?#iefix")format("embedded-opentype"),
+        url("https://db.onlinewebfonts.com/t/04734a8434804174e878d228103b5313.woff2")format("woff2"),
+        url("https://db.onlinewebfonts.com/t/04734a8434804174e878d228103b5313.woff")format("woff"),
+        url("https://db.onlinewebfonts.com/t/04734a8434804174e878d228103b5313.ttf")format("truetype"),
+        url("https://db.onlinewebfonts.com/t/04734a8434804174e878d228103b5313.svg#FSP DEMO - Roc Grotesk")format("svg");
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto";
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    background-color: var(--primary);
+    color: var(--secondary);
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+
+.form-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: var(--secondary);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255, 71, 19, 0.2);
+}
+
+.form-container h1 {
+    font-family: "Roc Grotesk";
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--accent);
+    font-size: 24px;
+}
+
+.product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+textarea {
+    resize: vertical;
+    width: 100%;
+    max-height: 150px;
+}
+
+input,
+select,
+textarea {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background-color: #000;
+    color: var(--secondary);
+    outline: none;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 5px var(--accent);
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+.row .input-group {
+    flex: 1;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+.submit-btn {
+    flex: 1;
+    padding: 14px;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.submit-btn:active {
+    background-color: #ff5c2b;
+    transform: scale(.9);
+}
+
+.show-btn {
+    flex: 1;
+    padding: 14px;
+    text-align: center;
+    text-decoration: none;
+    background-color: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.show-btn:active {
+    background-color: var(--accent);
+    transform: scale(.9);
+}
+
+
+
+/* Products Page */
+.products-page {
+    padding: 40px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.products-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin: auto;
+    margin-bottom: 40px;
+}
+
+.page-title {
+    color: var(--accent);
+    font-family: "Roc Grotesk";
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-family: "Roc Grotesk";
+}
+
+.back-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 70px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    width: 320px;
+    margin: 0 auto;
+    background: #111;
+    border: 1px solid var(--accent);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.product-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.category {
+    font-size: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.description {
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.4;
+    min-height: 40px;
+}
+
+.card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.price {
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.rating {
+    font-size: 14px;
+}
+
+.stock {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 6px;
+}
+
+.stock-num {
+    color: var(--accent);
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    gap: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+    flex: 1;
+    padding: 8px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.edit-btn {
+    background-color: #2e86ff;
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #1b6fe0;
+}
+
+.delete-btn {
+    background-color: #ff3b3b;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #e02828;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .form-container {
+        padding: 25px;
+    }
+
+    .form-container h1 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .row {
+        flex-direction: column;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-container h1 {
+        font-size: 20px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 13px;
+    }
+}
